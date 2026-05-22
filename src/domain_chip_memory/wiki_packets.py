@@ -121,7 +121,8 @@ def read_markdown_knowledge_packets(
             if file_path.stat().st_size > max_file_bytes:
                 continue
             raw_text = file_path.read_text(encoding="utf-8")
-        except Exception:
+        except Exception as _exc:
+            import logging as _logging; _logging.getLogger(__name__).warning("Unexpected error: %s", _exc)
             continue
         title, body, frontmatter = _parse_markdown_packet(raw_text=raw_text, fallback_title=file_path.stem)
         text = _compact_markdown_text(body)
